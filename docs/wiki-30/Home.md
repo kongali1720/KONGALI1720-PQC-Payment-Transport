@@ -1,8 +1,5 @@
 # KONGALI1720-PQC-Payment-Transport — Wiki
 
-![KONGALI1720 PQC Payment Transport](https://raw.githubusercontent.com/kongali1720/KONGALI1720-PQC-Payment-Transport/main/assets/PQC-image.jpeg)
-
-
 **Description:** Laboratorium dan *harness* verifikasi pengerasan *transport layer* pembayaran berbasis kriptografi pasca-kuantum (*Post-Quantum Cryptography* / PQC), mencakup TLS 1.3 *hybrid* (`X25519MLKEM768`), *dual-signature* (`ML-DSA-65` + `ECDSA P-256`), validasi ketat ISO 20022 `pacs.008`, paritas *Merkle batch root* Python & Go, serta draf *anchoring* `AnchorRegistry.sol` di *testnet*.
 
 ```mermaid
@@ -48,3 +45,7 @@ Repositori ini memisahkan pembuktian teknis di lingkungan **WSL2 (Ubuntu 24.04)*
 28. [GitHub Achievements](28-Achievements) — Quickdraw, Pull Shark, YOLO, Pair, Galaxy
 29. [Discussions & Galaxy Brain](29-Discussions-QA) — pqc-qa.yml & markDiscussionCommentAsAnswer
 30. [Rilis v0.1-lab & Audit Akhir](30-Rilis-v01-Lab) — Mengunci snapshot laboratorium v0.1-lab dengan catatan rilis, tag, dan status sinkronisasi cabang utama.
+
+## Visual Referensi
+
+![KONGALI1720 PQC Payment Transport](https://raw.githubusercontent.com/kongali1720/KONGALI1720-PQC-Payment-Transport/main/assets/PQC-image.jpeg)
