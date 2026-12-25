@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
+# Fixture 4 — sertifikat PQC (ML-DSA-65) tetapi grup klasik-only (X25519).
+# Membuktikan bahwa otentikasi pasca-kuantum TIDAK menyelamatkan key exchange
+# klasik: klien hybrid-forced harus gagal pada negosiasi transport, dan klien
+# yang boleh fallback akan mendapat transport=classic + auth=hybrid, yang tetap
+# harvest-risk=yes dan bukan sesi hybrid.
+#
+# Pemakaian: 04-cert-pqc-grup-klasik.sh [port] [accept]
 set -euo pipefail
-OSSL=/opt/ossl35/bin/openssl
-export LD_LIBRARY_PATH=/opt/ossl35/lib
-HOST="${1:-127.0.0.1}"
-PORT="${2:-4433}"
-CA_PQC="pki/ca/pqc-ca.crt"
-echo "[fixture-4:cert-pqc-grup-klasik] target=$HOST:$PORT expect=FAIL-AUTH"
-if [ ! -f "$CA_PQC" ]; then
-  echo "SKIP: $CA_PQC belum ada (jalankan make certs)"
-  exit 2
-fi
-if timeout 5 "$OSSL" s_client -connect "$HOST:$PORT" -tls1_3 -groups X25519 -CAfile "$CA_PQC" -verify_return_error </dev/null >/dev/null 2>&1; then
-  echo "RESULT=UNEXPECTED_PASS TAG=auth-bypass-check"
-  exit 1
-fi
-echo "RESULT=PASS_EXPECTED_FAIL TAG=auth-not-hybrid"
-exit 0
+cd "$(dirname "$0")/../.."
+# shellcheck source=../../scripts/env.sh
+. scripts/env.sh
+
+PORT="${1:-4436}"
+ACCEPT="${2:-1}"
+
+exec "$OSSL" s_server \
+  -accept "127.0.0.1:$PORT" \
+  -tls1_3 \
+  -groups X25519 \
+  -cert pki/leaf/mldsa65.crt -key pki/leaf/mldsa65.key \
+  -CAfile pki/ca/bundle.crt \
+  -www -naccept "$ACCEPT"

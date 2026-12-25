@@ -1,13 +1,23 @@
 #!/usr/bin/env bash
+# Fixture 1 — hybrid-only.
+# Server hanya mau X25519MLKEM768 dan menyajikan sertifikat ML-DSA-65 (cert2)
+# lewat SNI localhost. Klien hybrid-forced harus lulus tanpa fallback.
+#
+# Pemakaian: 01-hybrid-only.sh [port] [accept]
 set -euo pipefail
-OSSL=/opt/ossl35/bin/openssl
-export LD_LIBRARY_PATH=/opt/ossl35/lib
-HOST="${1:-127.0.0.1}"
-PORT="${2:-4433}"
-echo "[fixture-1:hybrid-only] target=$HOST:$PORT policy=transport=hybrid-only"
-if timeout 5 "$OSSL" s_client -connect "$HOST:$PORT" -tls1_3 -groups X25519MLKEM768 -brief </dev/null 2>&1 | grep -qE "MLKEM|X25519MLKEM768"; then
-  echo "RESULT=PASS TAG=transport=hybrid"
-  exit 0
-fi
-echo "RESULT=FAIL TAG=hybrid-required"
-exit 1
+cd "$(dirname "$0")/../.."
+# shellcheck source=../../scripts/env.sh
+. scripts/env.sh
+
+PORT="${1:-4433}"
+ACCEPT="${2:-1}"
+
+exec "$OSSL" s_server \
+  -accept "127.0.0.1:$PORT" \
+  -tls1_3 \
+  -groups X25519MLKEM768 \
+  -cert pki/leaf/ec.crt -key pki/leaf/ec.key \
+  -cert2 pki/leaf/mldsa65.crt -key2 pki/leaf/mldsa65.key \
+  -servername localhost \
+  -CAfile pki/ca/bundle.crt \
+  -www -naccept "$ACCEPT"
