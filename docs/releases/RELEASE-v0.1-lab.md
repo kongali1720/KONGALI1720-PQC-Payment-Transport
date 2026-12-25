@@ -1,11 +1,17 @@
-# Rilis v0.1-lab — KONGALI1720-PQC-Payment-Transport
+# KONGALI1720-PQC-Payment-Transport — Release `v0.1-lab`
 
-- **Commit Acuan**: `f4dbe80` (`main`)
-- **Lingkup**: Laboratorium & harness verifikasi WSL2 (Ubuntu 24.04, OpenSSL 3.5 di `/opt/ossl35`, Go, Python, Foundry)
+**Tanggal Snapshot:** 2026-12-26  
+**Cabang Rujukan:** `main` (sinkron dengan `origin/main`)  
+**Scope:** Laboratorium & *harness* verifikasi di WSL2 (Ubuntu 24.04) — **bukan** sertifikasi skema atau kesiapan produksi.
 
-## Isi Paket
-1. **Transport & Test Matrix**: `X25519MLKEM768`, *dual-signature* (`ML-DSA-65` + `ECDSA P-256`), *fixture* `01`–`04`.
-2. **ISO 20022 `pacs.008`**: ekstraktor & validator ketat (`UETR`, ISO 4217, nominal positif) + *negative test suite*.
-3. **Merkle Batching & Parity**: `40-merkle-anchor.py`, `cmd/merkle-anchor`, `41-verify-merkle-proof.py`, `43-check-merkle-parity.py`.
-4. **EVM Testnet Draft**: `contracts/AnchorRegistry.sol`, `foundry.toml`, `script/DeployAnchorRegistry.s.sol`, `test/AnchorRegistry.t.sol`, `scripts/50-deploy-sepolia.sh`.
-5. **Dokumentasi & Runbook**: `docs/00`–`docs/08`, `docs/ACHIEVEMENTS-RUNBOOK.md`, `docs/GALAXY-BRAIN-QA-DRAFTS.md`.
+## Komponen Utama
+- **Transport TLS 1.3 Hybrid:** Prefix terisolasi `/opt/ossl35` dengan `liboqs` untuk negosiasi `X25519MLKEM768`.
+- **Dual-Signature & Fixture `01`–`04`:** Pemodelan `ML-DSA-65` + `ECDSA P-256`; `04-cert-pqc-grup-klasik` diwajibkan *fail-closed*.
+- **Validator ISO 20022 `pacs.008`:** Validasi ketat + *suite* uji negatif (`scripts/44-test-pacs008-negative.py`).
+- **Paritas Merkle Python & Go:** *Canonical digest*, *domain separation* SHA-256, dan verifikasi *batch root*.
+- **Anchoring Testnet:** Draf kontrak `AnchorRegistry.sol` untuk pengujian komitmen di *testnet*.
+
+## Dokumentasi, Tata Kelola & Hygiene
+- **Wiki 30 Halaman & Mirror:** `Home.md`, `_Sidebar.md`, dan cerminan di `docs/wiki-30/` dengan `assets/PQC-image.jpeg` di bagian bawah.
+- **Discussions Q&A:** Thread `#9` dan `#10` berstatus terjawab (`isAnswered=true`).
+- **CI & Audit:** `.github/workflows/verify-pqc-lab.yml`, `scripts/90-preflight-audit.sh`, `SECURITY.md`, template Issue/PR, `docs/AUDIT-CHECKLIST-v0.1-lab.md`, serta `docs/EXECUTIVE-SUMMARY-v0.1-lab.md`.
