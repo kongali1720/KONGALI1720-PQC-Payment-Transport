@@ -1,3 +1,5 @@
+![KONGALI1720 PQC Payment Transport](assets/PQC-image.jpeg)
+
 <p align="center">
 <img src="https://raw.githubusercontent.com/kongali1720/KongWallet-Payment-Gateway-API/main/kop_surat.jpg" width="100%">
 </p>
@@ -184,3 +186,4 @@ to open-source work.
 **KONGALI1720 — Open Source Ecosystem**
 
 </div>
+
