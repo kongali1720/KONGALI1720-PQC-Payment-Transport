@@ -1,0 +1,17 @@
+title: "[PQC Q&A] "
+labels: ["question", "pqc"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Komponen / Fixture
+      placeholder: "Contoh: 01-hybrid-only, X25519MLKEM768, pacs.008, AnchorRegistry.sol"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Pertanyaan Teknis
+      placeholder: "Jelaskan kendala handshake, verifikasi sertifikat, atau digest batch."
+    validations:
+      required: true
