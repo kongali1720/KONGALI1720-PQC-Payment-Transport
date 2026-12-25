@@ -5,3 +5,7 @@
 - **Catatan Anchoring**:
   - **EVM / Ethereum (testnet dulu)**: kirim `merkle_root_0x` (`bytes32`) ke kontrak *anchor* atau *event log*.
   - **Bitcoin (testnet dulu)**: *commit* `merkle_root_hex` (32 byte) via *OP_RETURN* / *taproot* *script-path* setelah *batch* terverifikasi di *Fabric*.
+
+## Verifikasi Paritas & Testnet
+- Jalankan `python3 scripts/43-check-merkle-parity.py --input logs/pacs008-batch.jsonl --target evm-testnet` sebelum *anchoring*.
+- Jalankan `python3 scripts/41-verify-merkle-proof.py --self-test` dan `python3 scripts/44-test-pacs008-negative.py`.
