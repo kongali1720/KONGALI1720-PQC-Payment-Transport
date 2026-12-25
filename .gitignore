@@ -1,0 +1,8 @@
+logs/*
+!logs/.gitkeep
+pki/
+*.o
+*.out
+clients/go/kongali1720-client
+clients/python/__pycache__/
+.env

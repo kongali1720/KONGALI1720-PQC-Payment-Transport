@@ -1,0 +1,22 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck
+          shellcheck scripts/*.sh
+      - name: struktur wajib
+        run: |
+          for f in README.md LICENSE Makefile scripts/00-build-ossl35.sh; do
+            [ -f "$f" ] || { echo "hilang: $f"; exit 1; }
+          done
+          echo OK
