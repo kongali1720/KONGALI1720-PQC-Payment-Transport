@@ -1,0 +1,30 @@
+name: PQC Lab Audit & Verification
+description: Laporkan temuan verifikasi TLS 1.3 hybrid, pacs.008, paritas Merkle, atau anchoring testnet.
+title: "[PQC-AUDIT] "
+labels: ["audit", "pqc-lab"]
+body:
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Lapisan Terdampak
+      options:
+        - Transport (/opt/ossl35 & X25519MLKEM768)
+        - Dual-Signature (ML-DSA-65 + ECDSA P-256)
+        - ISO 20022 pacs.008 Validation
+        - Merkle Batch Parity (Python & Go)
+        - AnchorRegistry.sol (Testnet)
+        - Wiki-30 & Release Hygiene
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Bukti / Command Output
+      placeholder: Tempelkan ringkasan fixture 01-04, hasil parity check, atau tx hash testnet.
+    validations:
+      required: true
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: Dampak & Mitigasi
+      placeholder: Jelaskan status fail-closed, risiko HNDL, dan langkah perbaikan.
