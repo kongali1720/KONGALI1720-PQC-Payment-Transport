@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Fixture 4 — sertifikat PQC (ML-DSA-65) tetapi grup klasik-only (X25519).
 # Membuktikan bahwa otentikasi pasca-kuantum TIDAK menyelamatkan key exchange
-# klasik: klien hybrid-forced harus gagal pada negosiasi transport, dan klien
-# yang boleh fallback akan mendapat transport=classic + auth=hybrid, yang tetap
-# harvest-risk=yes dan bukan sesi hybrid.
+# klasik: klien hybrid-forced wajib gagal pada negosiasi transport (exit 20).
+# Klien dengan ALLOW_FALLBACK=1 akan mendapat transport=classic + auth=hybrid,
+# tetap harvest-risk=yes, dan bukan sesi hybrid (exit 10).
 #
 # Pemakaian: 04-cert-pqc-grup-klasik.sh [port] [accept]
 set -euo pipefail

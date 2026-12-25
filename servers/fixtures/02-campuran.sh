@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Fixture 2 — campuran (hybrid + klasik).
-# Server menawarkan X25519MLKEM768 dan X25519, dengan urutan hybrid lebih dulu.
+# Fixture 2 — campuran (hybrid + klasik), urutan hybrid lebih dulu.
 # Klien hybrid-forced tetap harus mendapat hybrid; klien yang boleh fallback
-# juga harus memilih hybrid selama server menyediakannya.
+# pun harus memilih hybrid selama server menyediakannya.
+#
+#   SNI=localhost      → cert ECDSA P-256
+#   SNI=pqc.localhost  → cert ML-DSA-65
 #
 # Pemakaian: 02-campuran.sh [port] [accept]
 set -euo pipefail
@@ -19,6 +21,6 @@ exec "$OSSL" s_server \
   -groups X25519MLKEM768:X25519 \
   -cert pki/leaf/ec.crt -key pki/leaf/ec.key \
   -cert2 pki/leaf/mldsa65.crt -key2 pki/leaf/mldsa65.key \
-  -servername localhost \
+  -servername pqc.localhost \
   -CAfile pki/ca/bundle.crt \
   -www -naccept "$ACCEPT"
