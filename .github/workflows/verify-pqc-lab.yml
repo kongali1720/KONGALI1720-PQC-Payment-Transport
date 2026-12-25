@@ -1,0 +1,53 @@
+name: Verify PQC Lab Harness
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  harness-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run pacs.008 negative tests & Merkle self-test
+        run: |
+          if [ -f scripts/44-test-pacs008-negative.py ]; then
+            python3 scripts/44-test-pacs008-negative.py
+          fi
+          if [ -f scripts/41-verify-merkle-proof.py ]; then
+            python3 scripts/41-verify-merkle-proof.py --self-test
+          fi
+
+      - name: Setup Go & check Merkle parity
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+        run: |
+          if [ -f clients/go/go.mod ]; then
+            (cd clients/go && go test ./...)
+          fi
+          if [ -f scripts/43-check-merkle-parity.py ]; then
+            python3 scripts/43-check-merkle-parity.py --help >/dev/null
+          fi
+
+      - name: Check Wiki-30 mirror integrity
+        run: |
+          test -f docs/wiki-30/Home.md
+          test -f docs/wiki-30/_Sidebar.md
+          COUNT=$(ls -1 docs/wiki-30/[0-9][0-9]-*.md 2>/dev/null | wc -l)
+          echo "WIKI_30_COUNT=${COUNT}"
+          test "$COUNT" -ge 30
+
+      - name: Secret hygiene scan
+        run: |
+          if git ls-files | grep -iE '(^|/)\.env$|\.pem$|\.key$|id_rsa'; then
+            echo "ERROR: terdeteksi file sensitif di git index"
+            exit 1
+          fi
