@@ -70,6 +70,14 @@ Masalah (1) sudah bisa ditutup hari ini dengan hybrid ML-KEM. Masalah (2) belum 
 
 Repo ini menguji keduanya, terpisah, dengan hasil yang bisa dibuktikan lulus atau gagal.
 
+## Narasi Mutakhir (Desember 2026)
+Pada fase mutakhir **KONGALI1720**, pengerasan jalur pembayaran diposisikan sebagai **arsitektur pembuktian berlapis**, bukan sekadar label kepatuhan:
+- **Kanal dulu, klaim belakangan**: `X25519MLKEM768` diuji lewat *fixture* `01`–`04` agar *downgrade* klasik (`harvest-risk=yes`) dan kegagalan otentikasi tidak pernah lolos diam-diam.
+- **Kontrak data sebelum *commit***: ISO 20022 `pacs.008` divalidasi ketat (`UETR`, mata uang, nominal) sebelum *digest* kanonis dirangkum menjadi *Merkle root* dengan paritas Python & Go.
+- **Bukti deteksi terpisah dari pencegahan**: `AnchorRegistry.sol` dan *inclusion proof* memperkuat audit pasca-penyelesaian di *testnet*, sementara batas HSM & kebijakan *fallback* menjaga kendali operasional.
+
+Lihat ringkasan lengkap di [docs/07-narasi-eksekutif-2026.md](docs/07-narasi-eksekutif-2026.md).
+
 ## Ruang Lingkup
 
 | Termasuk | Tidak termasuk |
