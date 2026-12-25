@@ -25,13 +25,15 @@ jobs:
             python3 scripts/41-verify-merkle-proof.py --self-test
           fi
 
-      - name: Setup Go & check Merkle parity
+      - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: "1.23"
+          go-version: "1.25"
+
+      - name: Check Go client & Merkle parity
         run: |
           if [ -f clients/go/go.mod ]; then
-            (cd clients/go && go test ./...)
+            (cd clients/go && go vet ./... && go test ./...)
           fi
           if [ -f scripts/43-check-merkle-parity.py ]; then
             python3 scripts/43-check-merkle-parity.py --help >/dev/null

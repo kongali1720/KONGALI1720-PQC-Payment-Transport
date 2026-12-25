@@ -4,12 +4,6 @@ set -euo pipefail
 MODE="${1:-}"
 
 case "$MODE" in
-    n=$(( RANDOM % 900 + 100 ))
-    url="$(gh issue create --title "chore: catatan uji $n" --body "Membuka lalu menutup segera untuk validasi alur issue.")"
-    echo "issue: $url"
-    gh issue close "${url##*/}" --comment "Selesai, tidak ada tindak lanjut."
-    echo "tertutup dalam < 5 menit"
-    ;;
   pull-shark)
     b="chore/log-$(date +%s)"
     git checkout -b "$b"
@@ -39,6 +33,7 @@ case "$MODE" in
     echo "commit ber-trailer dibuat, push ke branch aktif"
     ;;
   *)
+    echo "pakai: $0 {pull-shark|yolo|pair <user>}"
     exit 1
     ;;
 esac

@@ -6,3 +6,5 @@ pki/
 clients/go/kongali1720-client
 clients/python/__pycache__/
 .env
+__pycache__/
+*.pyc

@@ -99,22 +99,27 @@ flowchart LR
 ## Mulai Cepat
 
 ```bash
-make build     # build OpenSSL 3.5 ke /opt/ossl35
+make build     # build OpenSSL 3.5 ke /opt/ossl35 (butuh sudo)
+# tanpa sudo:
+OSSL_PREFIX="$HOME/ossl35" make build
+
 make verify    # gate: gagal kalau X25519MLKEM768 tidak ada
-make certs     # sertifikat uji dual-signature
-make matrix    # jalankan seluruh test matrix
+make certs     # sertifikat uji: CA EC + CA ML-DSA, leaf ditandatangani CA
+make matrix    # jalankan matriks M-01..M-04 (OpenSSL, Go, Python)
 ```
 
-`make verify` adalah kontrak repo ini. Kalau gagal, tidak ada hasil uji yang sah — biasanya karena `openssl` polos di PATH masih 3.0.x.
+`scripts/env.sh` mencari prefix OpenSSL 3.5 di `OSSL_PREFIX`, `/opt/ossl35`, lalu `$HOME/ossl35`, dan berhenti fail-closed kalau tidak ada yang cocok. `make verify` adalah kontrak repo ini: kalau gagal, tidak ada hasil uji yang sah — biasanya karena `openssl` polos di PATH masih 3.0.x.
+
+Catatan hasil: `make matrix` menjalankan 30 pemeriksaan dan semuanya lulus (OpenSSL forced + fallback, Go forced, Python `--pin-hybrid`). Go 1.27+ sengaja tidak mengirim ML-DSA di `signature_algorithms_cert` ([go.dev/issue/82536](https://go.dev/issue/82536)), jadi leaf ML-DSA diuji lewat klien OpenSSL dan Python; Go diuji dengan leaf ECDSA pada grup hybrid.
 
 ## Test Matrix
 
-| # | Fixture | Ekspektasi | Arti |
-|---|---|---|---|
-| 1 | hybrid-only | Lulus | Baseline |
-| 2 | campuran | Lulus + tanda `hybrid` | Jalur realistis |
-| 3 | klasik-only | Lulus + tanda `downgrade` | Kompatibilitas |
-| 4 | cert PQC, grup klasik | Gagal | Otentikasi belum hybrid |
+| # | Fixture | Grup | Ekspektasi | Arti |
+|---|---|---|---|---|
+| 1 | hybrid-only | `X25519MLKEM768` | Lulus, exit 0 | Baseline |
+| 2 | campuran | `X25519MLKEM768:X25519` | Lulus, exit 0 | Jalur realistis, hybrid tetap terpilih |
+| 3 | klasik-only | `X25519` | Exit 20 (forced) / exit 10 `harvest-risk=yes` (fallback) | Kompatibilitas |
+| 4 | cert PQC, grup klasik | `X25519` | Exit 20 (forced) / exit 10 `transport=classic auth=hybrid` (fallback) | Otentikasi PQC tidak menyelamatkan transport klasik |
 
 ## Kebijakan Fallback
 
@@ -126,8 +131,8 @@ make matrix    # jalankan seluruh test matrix
 ## Roadmap
 
 - [x] Kerangka repo, gate build, test matrix
-- [ ] `10-gen-certs.sh` — sertifikat dual-signature ML-DSA-65 + ECDSA P-256
-- [ ] Klien OpenSSL, Go, Python
+- [x] `10-gen-certs.sh` — CA EC P-256 + CA ML-DSA-65, leaf ditandatangani CA
+- [x] Klien OpenSSL, Go, Python
 - [ ] QRNG → HSM → signing + threat model
 - [ ] ISO 20022 `pacs.008` + sandbox SWIFT/Visa
 - [ ] Anchoring Fabric → hash ke Ethereum/Bitcoin

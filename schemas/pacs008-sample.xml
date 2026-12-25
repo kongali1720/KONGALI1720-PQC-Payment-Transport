@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+  <FIToFICstmrCdtTrf>
+    <GrpHdr>
+      <MsgId>KONGALI1720-MSG-0001</MsgId>
+      <CreDtTm>2026-12-26T05:00:00Z</CreDtTm>
+      <NbOfTxs>2</NbOfTxs>
+      <SttlmInf>
+        <SttlmMtd>CLRG</SttlmMtd>
+      </SttlmInf>
+    </GrpHdr>
+    <CdtTrfTxInf>
+      <PmtId>
+        <InstrId>INSTR-001</InstrId>
+        <UETR>f81d4fae-7dec-11d0-a765-00a0c91e6bf6</UETR>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="USD">1500.00</IntrBkSttlmAmt>
+      <DbtrAcct><Id><IBAN>ID00KONGALI1720001</IBAN></Id></DbtrAcct>
+      <CdtrAcct><Id><IBAN>TZ00DOTO00000001</IBAN></Id></CdtrAcct>
+    </CdtTrfTxInf>
+    <CdtTrfTxInf>
+      <PmtId>
+        <InstrId>INSTR-002</InstrId>
+        <UETR>f81d4fae-7dec-11d0-a765-00a0c91e6bf7</UETR>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="IDR">25000000.00</IntrBkSttlmAmt>
+      <DbtrAcct><Id><IBAN>ID00KONGALI1720002</IBAN></Id></DbtrAcct>
+      <CdtrAcct><Id><IBAN>SG00CRIST0000001</IBAN></Id></CdtrAcct>
+    </CdtTrfTxInf>
+  </FIToFICstmrCdtTrf>
+</Document>
