@@ -129,17 +129,6 @@ make matrix    # jalankan seluruh test matrix
 - Fallback hanya boleh ke X25519, tidak pernah ke RSA key exchange.
 - Fixture 4 wajib gagal. Kalau lulus, berarti ada yang salah pada verifikasi sertifikat.
 
-## Achievements
-
-Repo ini disusun supaya tiap badge di atas bisa diraih dengan kontribusi nyata. Panduan langkah per langkah ada di [ACHIEVEMENTS.md](ACHIEVEMENTS.md), dan pembantunya:
-
-```bash
-bash scripts/30-achievements.sh quickdraw
-bash scripts/30-achievements.sh pull-shark
-bash scripts/30-achievements.sh yolo
-bash scripts/30-achievements.sh pair
-```
-
 ## Roadmap
 
 - [x] Kerangka repo, gate build, test matrix

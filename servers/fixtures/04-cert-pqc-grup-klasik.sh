@@ -8,6 +8,7 @@
 # Pemakaian: 04-cert-pqc-grup-klasik.sh [port] [accept]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# shellcheck source-path=SCRIPTDIR
 # shellcheck source=../../scripts/env.sh
 . scripts/env.sh
 

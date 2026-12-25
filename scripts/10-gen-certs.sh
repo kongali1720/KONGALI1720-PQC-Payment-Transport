@@ -8,6 +8,7 @@
 #                    ML-DSA di signature_algorithms_cert; Go 1.27+ tidak)
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# shellcheck source-path=SCRIPTDIR
 # shellcheck source=env.sh
 . scripts/env.sh
 

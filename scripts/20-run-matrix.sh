@@ -8,7 +8,8 @@
 #
 # Pemakaian: scripts/20-run-matrix.sh [--keep-going]
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
+# shellcheck source-path=SCRIPTDIR
 # shellcheck source=env.sh
 . scripts/env.sh
 
@@ -51,8 +52,9 @@ PY
 }
 
 wait_listen() {
-  local port="$1" i
-  for i in $(seq 1 50); do
+  local port="$1" try=0
+  while [ "$try" -lt 50 ]; do
+    try=$((try + 1))
     if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
       exec 3>&- 2>/dev/null || true
       return 0

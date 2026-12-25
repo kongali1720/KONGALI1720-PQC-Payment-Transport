@@ -10,6 +10,7 @@
 #              24 timeout, 30 verifikasi gagal.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# shellcheck source-path=SCRIPTDIR
 # shellcheck source=../../scripts/env.sh
 . scripts/env.sh
 

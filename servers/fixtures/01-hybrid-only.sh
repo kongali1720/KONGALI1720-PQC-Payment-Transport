@@ -11,6 +11,7 @@
 # Pemakaian: 01-hybrid-only.sh [port] [accept]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# shellcheck source-path=SCRIPTDIR
 # shellcheck source=../../scripts/env.sh
 . scripts/env.sh
 
