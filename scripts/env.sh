@@ -1,3 +1,21 @@
+# --- KONGALI1720 fail-closed prefix guard (/opt/ossl35) ---
+OSSL35_PREFIX="${OSSL35_PREFIX:-/opt/ossl35}"
+OSSL35_BIN="${OSSL35_PREFIX}/bin/openssl"
+OSSL35_LIB="${OSSL35_PREFIX}/lib64"
+[ -d "$OSSL35_LIB" ] || OSSL35_LIB="${OSSL35_PREFIX}/lib"
+
+if [ ! -x "$OSSL35_BIN" ]; then
+  echo "FAIL-CLOSED: OpenSSL 3.5 tidak ditemukan di ${OSSL35_BIN}" >&2
+  return 1 2>/dev/null || exit 1
+fi
+
+export PATH="${OSSL35_PREFIX}/bin:${PATH}"
+export LD_LIBRARY_PATH="${OSSL35_LIB}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+if [ -d "${OSSL35_LIB}/ossl-modules" ]; then
+  export OPENSSL_MODULES="${OSSL35_LIB}/ossl-modules"
+fi
+# --- end guard ---
+
 # shellcheck shell=bash
 # scripts/env.sh — resolve prefix OpenSSL 3.5 dan set variabel lingkungan.
 # Sumber: . scripts/env.sh
