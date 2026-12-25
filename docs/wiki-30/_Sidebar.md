@@ -28,5 +28,4 @@
 - [26. Kebersihan RPC & Key](26-Secret-Hygiene)
 - [27. Roadmap 3 Fase](27-Pitch-Mitra)
 - [28. GitHub Achievements](28-Achievements)
-- [29. Discussions & Galaxy Brain](29-Discussions-QA)
 - [30. Rilis v0.1-lab & Audit Akhir](30-Rilis-v01-Lab)

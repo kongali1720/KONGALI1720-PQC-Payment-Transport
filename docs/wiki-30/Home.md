@@ -42,8 +42,6 @@ Repositori ini memisahkan pembuktian teknis di lingkungan **WSL2 (Ubuntu 24.04)*
 25. [Foundry Test & Deploy](25-Foundry-Sepolia) — forge test, script 50 deploy Sepolia
 26. [Kebersihan RPC & Key](26-Secret-Hygiene) — Isolasi SEPOLIA_RPC_URL & PRIVATE_KEY
 27. [Roadmap 3 Fase](27-Pitch-Mitra) — Sandbox WSL2, Sepolia, Audit HSM
-28. [GitHub Achievements](28-Achievements) — Quickdraw, Pull Shark, YOLO, Pair, Galaxy
-29. [Discussions & Galaxy Brain](29-Discussions-QA) — pqc-qa.yml & markDiscussionCommentAsAnswer
 30. [Rilis v0.1-lab & Audit Akhir](30-Rilis-v01-Lab) — Mengunci snapshot laboratorium v0.1-lab dengan catatan rilis, tag, dan status sinkronisasi cabang utama.
 
 ## Visual Referensi

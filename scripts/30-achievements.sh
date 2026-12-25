@@ -4,7 +4,6 @@ set -euo pipefail
 MODE="${1:-}"
 
 case "$MODE" in
-  quickdraw)
     n=$(( RANDOM % 900 + 100 ))
     url="$(gh issue create --title "chore: catatan uji $n" --body "Membuka lalu menutup segera untuk validasi alur issue.")"
     echo "issue: $url"
@@ -40,7 +39,6 @@ case "$MODE" in
     echo "commit ber-trailer dibuat, push ke branch aktif"
     ;;
   *)
-    echo "pakai: $0 {quickdraw|pull-shark|yolo|pair <user>}"
     exit 1
     ;;
 esac

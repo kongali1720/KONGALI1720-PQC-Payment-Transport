@@ -32,13 +32,7 @@
 
 <br>
 
-<img src="https://img.shields.io/badge/Quickdraw-1F6FEB?style=for-the-badge&logo=github&logoColor=white" alt="Quickdraw">
-<img src="https://img.shields.io/badge/Pull_Shark-8957E5?style=for-the-badge&logo=github&logoColor=white" alt="Pull Shark">
 <img src="https://img.shields.io/badge/YOLO-D29922?style=for-the-badge&logo=github&logoColor=white" alt="YOLO">
-<img src="https://img.shields.io/badge/Pair_Extraordinaire-238636?style=for-the-badge&logo=github&logoColor=white" alt="Pair Extraordinaire">
-<img src="https://img.shields.io/badge/Starstruck-BF8700?style=for-the-badge&logo=github&logoColor=white" alt="Starstruck">
-<img src="https://img.shields.io/badge/Galaxy_Brain-8250DF?style=for-the-badge&logo=github&logoColor=white" alt="Galaxy Brain">
-<img src="https://img.shields.io/badge/Public_Sponsor-DB61A2?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Public Sponsor">
 
 </div>
 
