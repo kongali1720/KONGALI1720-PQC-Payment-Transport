@@ -2,28 +2,36 @@
 
 **Ringkasan:** Negosiasi grup campuran & fallback terkontrol.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Fixture 02 memodelkan masa transisi antar-node yang memiliki tingkat dukungan PQC berbeda, memastikan fallback hanya terjadi pada batas kebijakan yang diizinkan di lab.
+Fixture 02 memodelkan transisi antar-endpoint yang memiliki dukungan PQC berbeda. Fokusnya menguji apakah fallback hanya terjadi pada daftar kandidat yang diizinkan dan tercatat di log audit.
+
+- **Invarian & Batas:** Invariant utama: fallback tidak boleh melewati batas versi TLS atau menurunkan ke cipher yang dilarang kebijakan.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    F2["02-campuran.sh"] --> CHK["Allowed Profile Check"] --> OUT["Controlled Pass / Audit Log"]
+    REQ["Client Groups"] --> POL["Transition Allowlist"] --> SEL["Selected Group"] --> LOG["Audit Telemetry"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+sed -n '1,120p' servers/fixtures/02-campuran.sh
 ```
 
 ## Rujukan Repositori & Artefak
 
 - `servers/fixtures/02-campuran.sh`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Fallback terbuka ke cipher/grup usang di luar daftar transisi. |
-| **Mitigasi praktis** | Gunakan allowlist eksplisit dan catat profil aktual yang dinegosiasikan. |
+| **Gejala / Risiko** | Endpoint memilih profil legacy tanpa peringatan di artefak uji. |
+| **Mitigasi praktis** | Tambahkan assertion terhadap grup terpilih dan tandai sesi transisi secara eksplisit. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

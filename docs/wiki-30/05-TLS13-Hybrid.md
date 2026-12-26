@@ -1,18 +1,28 @@
-# 5. TLS 1.3 X25519MLKEM768 — Mitigasi Harvest-Now-Decrypt-Later
+# 5. TLS 1.3 X25519MLKEM768 — Kombinasi KEM & Mitigasi HNDL
 
 **Ringkasan:** Mitigasi HNDL dengan X25519 + ML-KEM-768.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Handshake TLS 1.3 hybrid menggabungkan pertukaran kunci klasik X25519 dengan KEM pasca-kuantum ML-KEM-768. Tujuannya mencegah pihak ketiga menyimpan trafik terenkripsi hari ini untuk didekripsi di masa depan ketika kriptanalisis kuantum matang.
+Pertukaran kunci hybrid menggabungkan X25519 (klasik) dan ML-KEM-768 (post-quantum) pada TLS 1.3. Shared secret akhir diturunkan dari kedua komponen sehingga serangan Harvest-Now-Decrypt-Later membutuhkan pemecahan kedua sisi.
+
+- **Invarian & Batas:** Invariant utama: sesi uji yang diklaim hybrid harus memverifikasi grup hasil negosiasi secara eksplisit, bukan hanya mengandalkan konfigurasi awal klien.
 
 ## Diagram Alur
 
 ```mermaid
 sequenceDiagram
-    Client->>Server: ClientHello (X25519MLKEM768)
-    Server-->>Client: ServerHello + Hybrid KeyShare
-    Client->>Server: Finished (Shared Secret Combined)
+    participant C as Client
+    participant S as Server
+    C->>S: ClientHello (groups: X25519MLKEM768)
+    S-->>C: ServerHello + KeyShare (X25519MLKEM768)
+    C->>S: Finished (HKDF combined secret)
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+sed -n '1,120p' servers/fixtures/01-hybrid-only.sh
 ```
 
 ## Rujukan Repositori & Artefak
@@ -20,13 +30,13 @@ sequenceDiagram
 - `servers/fixtures/01-hybrid-only.sh`
 - `clients/python/client.py`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Server memilih grup klasik diam-diam karena urutan preferensi tidak dikunci. |
-| **Mitigasi praktis** | Sematkan daftar grup yang diizinkan per fixture dan audit group hasil negosiasi. |
+| **Gejala / Risiko** | Peer menawar grup klasik dan koneksi tetap terbuka karena tidak ada policy pinning. |
+| **Mitigasi praktis** | Tolak negosiasi di luar allowlist grup dan catat negotiated_group di log. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

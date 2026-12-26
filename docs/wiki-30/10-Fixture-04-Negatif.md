@@ -2,15 +2,23 @@
 
 **Ringkasan:** Negative test wajib FAIL.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Fixture 04 menguji mismatch kebijakan: sertifikat profil PQC dipasangkan dengan grup klasik. Sistem wajib menolak koneksi (fail-closed) agar tidak terjadi downgrade diam-diam.
+Fixture 04 menyuntikkan mismatch kebijakan: sertifikat PQC dipasangkan dengan grup klasik. Harness memverifikasi bahwa stack menolak koneksi secara deterministik (fail-closed).
+
+- **Invarian & Batas:** Invariant utama: koneksi yang berhasil pada fixture 04 adalah kegagalan keamanan kritis (FAIL).
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    F4["04-cert-pqc-grup-klasik.sh"] --> REJ["Handshake Rejected"] --> OK["Expected Fail-Closed (PASS)"]
+    MM["PQC Cert + Classic Group"] --> HS["Handshake Attempt"] --> REJ["Reject / Alert"] --> OK["Expected Fail-Closed"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+sed -n '1,120p' servers/fixtures/04-cert-pqc-grup-klasik.sh
 ```
 
 ## Rujukan Repositori & Artefak
@@ -18,13 +26,13 @@ flowchart LR
 - `servers/fixtures/04-cert-pqc-grup-klasik.sh`
 - `scripts/20-run-matrix.sh`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Runner menganggap koneksi ditolak sebagai bug skrip atau sebaliknya meloloskan mismatch. |
-| **Mitigasi praktis** | Pisahkan exit code expected-reject dari crash proses di scripts/20-run-matrix.sh. |
+| **Gejala / Risiko** | Runner menandai exit code penolakan sebagai error CI yang tidak dibedakan dari crash. |
+| **Mitigasi praktis** | Gunakan pemetaan status expected-reject vs unexpected-error di scripts/20-run-matrix.sh. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

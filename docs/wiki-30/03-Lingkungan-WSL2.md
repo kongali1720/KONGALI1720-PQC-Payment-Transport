@@ -1,16 +1,24 @@
-# 3. WSL2 Ubuntu 24.04 — Filesystem ext4, Toolchain & Isolasi Workspace
+# 3. WSL2 Ubuntu 24.04 — Filesystem ext4, Toolchain & Isolasi Prefix
 
 **Ringkasan:** ext4, prefix /opt/ossl35, Go, Python, Foundry.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Seluruh kompilasi dan eksekusi harness dijalankan di filesystem ext4 WSL2 (/home/kongali1720/...) agar permission, symlink, dan performa I/O stabil. Toolchain Go, Python, dan Foundry dipasangkan dengan prefix /opt/ossl35 melalui guard eksplisit.
+Eksekusi di filesystem ext4 WSL2 menjaga semantik symlink, permission, dan inode lock untuk Go, Python, serta Foundry. Isolasi prefix /opt/ossl35 mencegah perubahan PATH/LD_LIBRARY_PATH memengaruhi utilitas sistem.
+
+- **Invarian & Batas:** Invariant utama: direktori kerja berada di bawah /home/kongali1720/...; validasi prefix dilakukan sebelum menjalankan binary OpenSSL 3.5.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    W["ext4 Workspace"] --> E["scripts/env.sh Guard"] --> T["OpenSSL 3.5 + Go + Python + Foundry"]
+    FS["ext4 /home/kongali1720"] --> ENV["scripts/env.sh"] --> BIN["/opt/ossl35 + go + python3 + forge"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+pwd && go version && python3 --version && forge --version
 ```
 
 ## Rujukan Repositori & Artefak
@@ -18,13 +26,13 @@ flowchart LR
 - `scripts/env.sh`
 - `scripts/90-preflight-audit.sh`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Menaruh repo di /mnt/c sehingga build lambat atau atribut file tidak konsisten. |
-| **Mitigasi praktis** | Jaga repo di ext4 WSL2 dan verifikasi pwd serta status Git sebelum eksekusi skrip. |
+| **Gejala / Risiko** | Inisialisasi gagal samar akibat mount /mnt/c atau variabel lama dari sesi shell sebelumnya. |
+| **Mitigasi praktis** | Gunakan subshell/env bersih dan verifikasi path absolut sebelum kompilasi. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

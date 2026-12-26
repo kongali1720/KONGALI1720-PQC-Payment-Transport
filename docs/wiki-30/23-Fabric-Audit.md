@@ -2,28 +2,36 @@
 
 **Ringkasan:** Ledger izin agregator bukti internal.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Menggambarkan peran ledger permissioned (Hyperledger Fabric) sebagai jejak audit internal antar-peserta yang berwenang, terpisah dari jalur settlement utama.
+Menguraikan peran ledger permissioned (Hyperledger Fabric) sebagai catatan audit internal antar-peserta berwenang, terpisah dari jalur settlement utama.
+
+- **Invarian & Batas:** Invariant utama: tidak ada data transaksi sensitif atau PII yang ditulis ke ledger audit.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    BATCH["Batch Root"] --> END["Endorsement Policy"] --> LED["Fabric Audit Ledger"]
+    ROOT["Batch Root"] --> END["Endorsement"] --> LED["Fabric Audit Channel"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+sed -n '1,100p' docs/05-blockchain-anchoring-fabric-eth-btc.md
 ```
 
 ## Rujukan Repositori & Artefak
 
 - `docs/05-blockchain-anchoring-fabric-eth-btc.md`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Menulis data PII/nominal mentah ke ledger audit. |
-| **Mitigasi praktis** | Simpan hanya root hash, metadata non-sensitif, dan referensi waktu. |
+| **Gejala / Risiko** | Kebocoran metadata komersial ke partisipan kanal yang tidak relevan. |
+| **Mitigasi praktis** | Batasi payload ke root hash, batch_id, domain tag, dan timestamp. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

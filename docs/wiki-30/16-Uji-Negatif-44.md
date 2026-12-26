@@ -2,28 +2,36 @@
 
 **Ringkasan:** Penolakan deterministik payload cacat.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Menguraikan kasus uji negatif pada scripts/44-test-pacs008-negative.py (XML rusak, UETR invalid, mata uang salah, nominal tidak valid) untuk memastikan setiap cacat ditolak dengan kode keluar yang konsisten.
+Mengatur pengujian negatif otomatis terhadap payload pacs.008 yang dimutasi (field hilang, UETR rusak, mata uang tidak valid, nominal <= 0) untuk membuktikan validator gagal secara konsisten.
+
+- **Invarian & Batas:** Invariant utama: setiap mutasi negatif harus menghasilkan penolakan eksplisit (exit code != 0).
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    BAD["Mutated Fixtures"] --> S44["44-test-pacs008-negative.py"] --> REJ["Non-Zero Reject Verified"]
+    MUT["Mutated Payloads"] --> S44["44-test-pacs008-negative.py"] --> CHK["Assert Reject"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+python3 scripts/44-test-pacs008-negative.py 2>&1 || true
 ```
 
 ## Rujukan Repositori & Artefak
 
 - `scripts/44-test-pacs008-negative.py`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Perubahan regex/parser secara diam-diam meloloskan payload cacat. |
-| **Mitigasi praktis** | Sertakan eksekusi skrip 44 pada checklist audit sebelum tag rilis. |
+| **Gejala / Risiko** | Refaktor validator secara tidak sengaja mengubah perilaku menjadi warning-only. |
+| **Mitigasi praktis** | Pertahankan assertion exit code di suite uji sebelum merilis tag. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

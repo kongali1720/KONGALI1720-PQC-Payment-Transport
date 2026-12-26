@@ -2,15 +2,23 @@
 
 **Ringkasan:** CLI Go crypto/sha256.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Utilitas CLI Go yang menghitung root batch dan memverifikasi artefak menggunakan paket standar crypto/sha256 agar mudah diintegrasikan ke pipeline otomasi.
+Utilitas CLI Go berbasis crypto/sha256 untuk menghitung batch root dan memverifikasi bukti secara cepat di pipeline otomasi maupun pemeriksaan manual.
+
+- **Invarian & Batas:** Invariant utama: setiap kesalahan parsing, IO, atau mismatch root mengembalikan error eksplisit dan exit code non-zero.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    IN["Batch JSON/Leaves"] --> CLI["cmd/merkle-anchor"] --> OUT["Root Hex + Exit Code"]
+    IN["Batch Input"] --> CLI["cmd/merkle-anchor"] --> OUT["Root Hex / Exit Code"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+go test ./... 2>&1 || true
 ```
 
 ## Rujukan Repositori & Artefak
@@ -18,13 +26,13 @@ flowchart LR
 - `cmd/`
 - `go.mod`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Error handling CLI tidak mengembalikan non-zero saat verifikasi gagal. |
-| **Mitigasi praktis** | Pastikan kegagalan proof/IO mengembalikan error eksplisit dan exit code != 0. |
+| **Gejala / Risiko** | CLI mencetak pesan error di stdout tetapi tetap keluar dengan status 0. |
+| **Mitigasi praktis** | Pisahkan output data dari diagnostik dan uji exit code di test suite. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

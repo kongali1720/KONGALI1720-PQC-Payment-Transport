@@ -2,15 +2,23 @@
 
 **Ringkasan:** Isolasi private key & rotasi terjadwal.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Menjelaskan batas mock/software signing di WSL2 dibanding HSM berstandar di produksi: private key tidak boleh diekspor mentah, rotasi harus terjadwal, dan audit trail harus mencatat ID kunci.
+Membedakan penandatanganan mock di WSL2 dari modul HSM/FIPS produksi. Kunci privat tidak boleh diekspor dalam bentuk plaintext, akses dibatasi melalui API signing, dan rotasi terjadwal harus didukung oleh rantai sertifikat.
+
+- **Invarian & Batas:** Invariant utama: tidak ada private key non-ephemeral atau kredensial nyata yang disimpan di working tree Git.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    APP["Payment Service"] --> API["Signing Boundary"] --> HSM["Isolated Key Store / Rotation"]
+    SVC["Signer Client"] --> BOUND["Signing Boundary"] --> STORE["HSM / Isolated Keyring"] --> ROT["Scheduled Rotation"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+git ls-files | grep -iE '\.(pem|key|p12|pfx)$' || echo 'NO_KEY_FILES'
 ```
 
 ## Rujukan Repositori & Artefak
@@ -18,13 +26,13 @@ flowchart LR
 - `docs/03-qrng-hsm-signing-threat-model.md`
 - `SECURITY.md`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Kunci privat uji atau kredensial ikut ter-commit ke Git. |
-| **Mitigasi praktis** | Gunakan ephemeral cert untuk lab, .gitignore ketat, dan pemindaian secret. |
+| **Gejala / Risiko** | Artifact sertifikat uji ikut ter-commit atau dipakai ulang lintas lingkungan. |
+| **Mitigasi praktis** | Generate sertifikat lab secara lokal/ephemeral dan audit .gitignore. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

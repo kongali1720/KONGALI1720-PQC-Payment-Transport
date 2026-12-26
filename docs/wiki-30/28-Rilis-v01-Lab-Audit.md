@@ -2,15 +2,23 @@
 
 **Ringkasan:** Mengunci snapshot laboratorium v0.1-lab dengan catatan rilis, tag, dan status sinkronisasi cabang utama.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Prosedur penutupan rilis v0.1-lab: memastikan main sinkron dengan origin/main, tag v0.1-lab menunjuk snapshot yang tepat, docs/wiki-30 selaras dengan .wiki.git, dan tidak ada artefak/referensi yang tertinggal.
+Prosedur penutupan rilis v0.1-lab: memastikan branch main sinkron dengan origin/main, tag v0.1-lab menunjuk snapshot yang tepat, docs/wiki-30 identik dengan .wiki.git, dan tidak ada sisa artefak yang tidak diinginkan.
+
+- **Invarian & Batas:** Invariant utama: rilis dianggap tertutup hanya setelah working tree bersih dan remote Wiki tersinkron.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    CHK["git status & diff"] --> TAG["Tag v0.1-lab"] --> SYNC["Sync main + Wiki"] --> DONE["Audit Ready"]
+    DIFF["git status & diff"] --> TAG["Verify Tag v0.1-lab"] --> SYNC["Sync main + Wiki"] --> FREEZE["Release Locked"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+git tag -l 'v0.1-lab' && git rev-list --left-right --count HEAD...origin/main
 ```
 
 ## Rujukan Repositori & Artefak
@@ -18,13 +26,13 @@ flowchart LR
 - `docs/AUDIT-CHECKLIST-v0.1-lab.md`
 - `docs/releases/`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Tag rilis atau halaman Wiki tertinggal dari commit perbaikan terakhir. |
-| **Mitigasi praktis** | Jalankan verifikasi akhir sebelum membekukan catatan rilis. |
+| **Gejala / Risiko** | Perbedaan isi antara docs/wiki-30 dan halaman Wiki di web akibat lupa push. |
+| **Mitigasi praktis** | Jalankan sinkronisasi dua arah dan cek ulang jumlah halaman (28 + Home + _Sidebar). |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

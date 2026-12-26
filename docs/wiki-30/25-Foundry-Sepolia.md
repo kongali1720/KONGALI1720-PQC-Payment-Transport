@@ -2,15 +2,23 @@
 
 **Ringkasan:** forge test, script 50 deploy Sepolia.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Alur pengujian unit (forge test), simulasi gas/revert, dan deployment draf ke Sepolia sebelum menautkan alamat kontrak ke dokumentasi verifikasi.
+Alur verifikasi kontrak menggunakan forge test, simulasi transaksi, dan deployment draf ke Sepolia sebelum mencatat alamat kontrak pada dokumentasi.
+
+- **Invarian & Batas:** Invariant utama: deployment draf wajib memverifikasi chainId dan tidak memakai kunci operasional utama.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    T["forge test"] --> SIM["Dry-Run / Simulate"] --> DEP["Sepolia Draft Deploy"]
+    TEST["forge test"] --> SIM["Simulate / Dry-Run"] --> DEP["Sepolia Deploy"] --> VER["Record Address"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+forge --version && cat foundry.toml
 ```
 
 ## Rujukan Repositori & Artefak
@@ -18,13 +26,13 @@ flowchart LR
 - `foundry.toml`
 - `contracts/`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Deploy salah jaringan atau salah parameter akibat env tidak dicek. |
-| **Mitigasi praktis** | Verifikasi chainId, saldo uji, dan artefak broadcast sebelum mencatat alamat. |
+| **Gejala / Risiko** | Alamat kontrak salah jaringan atau broadcast tidak tersimpan. |
+| **Mitigasi praktis** | Kunci chainId pada skrip deploy dan arsipkan log verifikasi. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

@@ -2,31 +2,39 @@
 
 **Ringkasan:** HNDL, downgrade, stall, replay.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Memetakan ancaman utama pada jalur pembayaran: HNDL (perekaman trafik), downgrade ke grup klasik, DoS/stall akibat payload PQC lebih besar, dan replay transaksi/sesi.
+Memetakan ancaman operasional pada transport pembayaran: HNDL (perekaman trafik), downgrade aktif/pasif ke grup klasik, stall/DoS akibat ukuran pesan PQC, serta replay transaksi atau sesi.
+
+- **Invarian & Batas:** Invariant utama: kontrol kriptografi wajib dipasangkan dengan timeout, batas ukuran frame, dan idempotency/nonce.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart TD
-    TM["Threat Model"] --> H["HNDL -> Hybrid KEM"]
-    TM --> D["Downgrade -> Policy Pinning"]
-    TM --> S["Stall -> Timeout & Limits"]
-    TM --> R["Replay -> Nonce & Idempotency"]
+    T["Threat Surface"] --> H["HNDL -> Hybrid KEM"]
+    T --> D["Downgrade -> Policy Pinning"]
+    T --> S["Stall -> Frame & Timeout Caps"]
+    T --> R["Replay -> Nonce & Dedup"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+sed -n '1,100p' docs/03-qrng-hsm-signing-threat-model.md
 ```
 
 ## Rujukan Repositori & Artefak
 
 - `docs/03-qrng-hsm-signing-threat-model.md`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Mengandalkan satu kontrol kriptografi tanpa batas waktu dan idempotensi. |
-| **Mitigasi praktis** | Pasangkan TLS hybrid dengan validasi timestamp/nonce dan rate limit. |
+| **Gejala / Risiko** | Fokus hanya pada algoritma cipher sambil mengabaikan exhaustion koneksi. |
+| **Mitigasi praktis** | Uji batas konkurensi dan timeout pada harness sebelum integrasi gateway. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

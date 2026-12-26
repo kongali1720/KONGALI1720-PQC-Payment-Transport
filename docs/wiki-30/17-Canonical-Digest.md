@@ -2,28 +2,36 @@
 
 **Ringkasan:** Serialisasi deterministik SHA-256.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Menjelaskan normalisasi payload sebelum di-hash SHA-256 agar perbedaan whitespace, urutan atribut, atau encoding tidak menghasilkan digest yang berbeda untuk transaksi yang sama.
+Menjamin dua representasi ekivalen secara semantik menghasilkan digest SHA-256 yang identik dengan mengontrol urutan field, encoding UTF-8, dan penghilangan whitespace non-signifikan.
+
+- **Invarian & Batas:** Invariant utama: digest dihitung atas representasi kanonik yang terdokumentasi, bukan raw string acak dari transport.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    RAW["Raw Message"] --> NORM["Canonical Encoding"] --> H["SHA-256 Digest"]
+    PAY["Payload"] --> CAN["Canonical Bytes (UTF-8)"] --> SHA["SHA-256 Digest"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+grep -n -i 'canonical\|digest' docs/06-merkle-batch-anchoring.md || true
 ```
 
 ## Rujukan Repositori & Artefak
 
 - `docs/06-merkle-batch-anchoring.md`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Digest tidak cocok antar-layanan karena locale atau serialisasi berbeda. |
-| **Mitigasi praktis** | Bekukan aturan kanonisasi dan uji dengan golden vector lintas bahasa. |
+| **Gejala / Risiko** | Perbedaan pretty-print atau atribut acak memecah kecocokan bukti. |
+| **Mitigasi praktis** | Kunci skema kanonisasi dan verifikasi dengan golden test vector. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

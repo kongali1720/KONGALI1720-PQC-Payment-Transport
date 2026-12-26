@@ -2,18 +2,26 @@
 
 **Ringkasan:** Cek kesamaan merkle_root_hex.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Gerbang paritas yang membandingkan merkle_root_hex hasil Python dan Go atas input yang sama. Selisih sekecil apa pun menandakan drift spesifikasi atau bug serialisasi.
+Gerbang paritas membandingkan merkle_root_hex yang dihasilkan implementasi Python dan Go atas dataset identik untuk mendeteksi drift algoritma sejak dini.
+
+- **Invarian & Batas:** Invariant utama: paritas lulus hanya jika digest kedua sisi sama persis byte-for-byte.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    PY["Python Root"] --> CMP{"Equal?"}
-    GO["Go Root"] --> CMP
-    CMP -->|Yes| OK["Parity PASS"]
-    CMP -->|No| FAIL["Parity FAIL"]
+    PY["Python Root"] --> EQ{"Identik?"}
+    GO["Go Root"] --> EQ
+    EQ -->|Ya| PASS["Parity PASS"]
+    EQ -->|Tidak| FAIL["Parity FAIL"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+ls -la test cmd
 ```
 
 ## Rujukan Repositori & Artefak
@@ -21,13 +29,13 @@ flowchart LR
 - `docs/06-merkle-batch-anchoring.md`
 - `test/`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Perubahan kecil di salah satu bahasa merusak kompatibilitas lintas-tim. |
-| **Mitigasi praktis** | Jalankan uji paritas setiap kali mengubah skema digest atau domain tag. |
+| **Gejala / Risiko** | Perubahan kecil pada padding atau domain tag di satu bahasa merusak verifikasi lintas tim. |
+| **Mitigasi praktis** | Jalankan uji paritas setiap kali mengubah skema digest atau pohon Merkle. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

@@ -2,28 +2,36 @@
 
 **Ringkasan:** Prefix evm-testnet, btc-testnet, fabric-audit.
 
-## Penjelasan Teknis
+## Penjelasan Teknis & Kontrak
 
-Menambahkan prefix domain eksplisit (evm-testnet, btc-testnet, fabric-audit) pada konstruksi hash agar bukti dari satu konteks tidak dapat direplay atau dicampur dengan konteks lain.
+Menyisipkan prefix domain eksplisit (evm-testnet, btc-testnet, fabric-audit) pada konstruksi hash leaf/node untuk mencegah replay proof lintas jaringan atau lintas lingkungan.
+
+- **Invarian & Batas:** Invariant utama: domain tag bersifat wajib dan tidak boleh dikosongkan atau diganti secara dinamis tanpa audit.
 
 ## Diagram Alur
 
 ```mermaid
 flowchart LR
-    CTX["Domain Prefix"] --> CAT["Prefix || Payload"] --> SHA["SHA-256"]
+    TAG["Domain Tag"] --> JOIN["Tag || Canonical Payload"] --> HASH["SHA-256"]
+```
+
+## Perintah Verifikasi (Lab)
+
+```bash
+grep -nE 'evm-testnet|btc-testnet|fabric-audit' docs/06-merkle-batch-anchoring.md || true
 ```
 
 ## Rujukan Repositori & Artefak
 
 - `docs/06-merkle-batch-anchoring.md`
 
-## Failure Mode & Mitigasi
+## Failure Mode, Gejala & Mitigasi
 
 | Aspek | Detail |
 | :--- | :--- |
-| **Risiko utama** | Collision atau reuse proof lintas ledger/lingkungan. |
-| **Mitigasi praktis** | Wajibkan konstanta domain yang sama di Python, Go, dan pengujian kontrak. |
+| **Gejala / Risiko** | Proof dari satu konteks ledger diterima oleh verifier konteks lain. |
+| **Mitigasi praktis** | Samakan konstanta domain di Python, Go, dan skenario uji kontrak. |
 
 ## Batas Cakupan
 
-Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
+Dokumentasi ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
