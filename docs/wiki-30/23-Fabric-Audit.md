@@ -1,21 +1,29 @@
-# 23. Audit Hyperledger Fabric
+# 23. Audit Hyperledger Fabric — Ledger Izin Agregasi Bukti Internal
 
-Pencatatan jejak audit *permissioned* untuk agregator bukti internal di luar *settlement* utama.
+**Ringkasan:** Ledger izin agregator bukti internal.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Menggambarkan peran ledger permissioned (Hyperledger Fabric) sebagai jejak audit internal antar-peserta yang berwenang, terpisah dari jalur settlement utama.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    BATCH["Batch Root"] --> END["Endorsement Policy"] --> LED["Fabric Audit Ledger"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `docs/05-blockchain-anchoring-fabric-eth-btc.md`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Mencampur data sensitif transaksi ke *ledger* audit.
-- **Mitigasi:** Simpan hanya *root hash*, metadata non-sensitif, dan *timestamp*.
+- `docs/05-blockchain-anchoring-fabric-eth-btc.md`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Menulis data PII/nominal mentah ke ledger audit. |
+| **Mitigasi praktis** | Simpan hanya root hash, metadata non-sensitif, dan referensi waktu. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

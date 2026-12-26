@@ -1,21 +1,30 @@
-# 12. Batas Kunci HSM
+# 12. Batas Kunci HSM — Isolasi Private Key & Rotasi Terjadwal
 
-Isolasi *private key* dan kebijakan rotasi terjadwal; membedakan *mock* lab dari modul FIPS/HSM.
+**Ringkasan:** Isolasi private key & rotasi terjadwal.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Menjelaskan batas mock/software signing di WSL2 dibanding HSM berstandar di produksi: private key tidak boleh diekspor mentah, rotasi harus terjadwal, dan audit trail harus mencatat ID kunci.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    APP["Payment Service"] --> API["Signing Boundary"] --> HSM["Isolated Key Store / Rotation"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `docs/03-qrng-hsm-signing-threat-model.md, SECURITY.md`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Kunci uji terbawa ke repositori atau skrip otomasi.
-- **Mitigasi:** Simpan kunci di luar *tree* Git dan gunakan *ephemeral test certs*.
+- `docs/03-qrng-hsm-signing-threat-model.md`
+- `SECURITY.md`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Kunci privat uji atau kredensial ikut ter-commit ke Git. |
+| **Mitigasi praktis** | Gunakan ephemeral cert untuk lab, .gitignore ketat, dan pemindaian secret. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

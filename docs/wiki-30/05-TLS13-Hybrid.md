@@ -1,21 +1,32 @@
-# 5. TLS 1.3 X25519MLKEM768
+# 5. TLS 1.3 X25519MLKEM768 — Mitigasi Harvest-Now-Decrypt-Later
 
-Menggabungkan pertukaran kunci klasik (`X25519`) dengan KEM pasca-kuantum (`ML-KEM-768`) untuk mitigasi HNDL.
+**Ringkasan:** Mitigasi HNDL dengan X25519 + ML-KEM-768.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Handshake TLS 1.3 hybrid menggabungkan pertukaran kunci klasik X25519 dengan KEM pasca-kuantum ML-KEM-768. Tujuannya mencegah pihak ketiga menyimpan trafik terenkripsi hari ini untuk didekripsi di masa depan ketika kriptanalisis kuantum matang.
+
+## Diagram Alur
 
 ```mermaid
-flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+sequenceDiagram
+    Client->>Server: ClientHello (X25519MLKEM768)
+    Server-->>Client: ServerHello + Hybrid KeyShare
+    Client->>Server: Finished (Shared Secret Combined)
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `servers/fixtures/01-hybrid-only.sh, clients/python/client.py`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Negosiasi jatuh ke grup klasik tanpa tercatat di telemetri.
-- **Mitigasi:** Kunci grup yang diizinkan per profil dan verifikasi cipher/group hasil *handshake*.
+- `servers/fixtures/01-hybrid-only.sh`
+- `clients/python/client.py`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Server memilih grup klasik diam-diam karena urutan preferensi tidak dikunci. |
+| **Mitigasi praktis** | Sematkan daftar grup yang diizinkan per fixture dan audit group hasil negosiasi. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

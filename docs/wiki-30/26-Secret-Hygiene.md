@@ -1,21 +1,30 @@
-# 26. Kebersihan RPC & Key
+# 26. Kebersihan RPC & Key — Isolasi SEPOLIA_RPC_URL & PRIVATE_KEY
 
-Isolasi `SEPOLIA_RPC_URL` dan `PRIVATE_KEY` agar tidak pernah masuk riwayat Git.
+**Ringkasan:** Isolasi SEPOLIA_RPC_URL & PRIVATE_KEY.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Aturan kebersihan kredensial: SEPOLIA_RPC_URL, API key, dan PRIVATE_KEY wajib berada di luar Git (env lokal/secret manager) dan tidak boleh tercetak di log CI atau tangkapan layar.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    ENV[".env / Secret Store"] --> MASK["Log Redaction"] --> GIT["Clean Repo (No Secrets)"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `SECURITY.md, .gitignore`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Kebocoran kredensial di *commit*, *issue*, atau *log* CI.
-- **Mitigasi:** Gunakan *secret masking*, rotasi kunci, dan *scan* sebelum *push*.
+- `SECURITY.md`
+- `.gitignore`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Key uji atau URL RPC privat ikut ter-push ke commit publik. |
+| **Mitigasi praktis** | Gunakan akun khusus testnet, rotasi segera bila terekspos, dan audit diff. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

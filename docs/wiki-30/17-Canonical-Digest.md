@@ -1,21 +1,29 @@
-# 17. Canonical Digest
+# 17. Canonical Digest — Serialisasi Deterministik SHA-256
 
-Serialisasi deterministik SHA-256 agar *whitespace* atau urutan atribut tidak mengubah *hash*.
+**Ringkasan:** Serialisasi deterministik SHA-256.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Menjelaskan normalisasi payload sebelum di-hash SHA-256 agar perbedaan whitespace, urutan atribut, atau encoding tidak menghasilkan digest yang berbeda untuk transaksi yang sama.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    RAW["Raw Message"] --> NORM["Canonical Encoding"] --> H["SHA-256 Digest"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `docs/06-merkle-batch-anchoring.md`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** *Digest* berbeda antar-bahasa akibat perbedaan *formatting*.
-- **Mitigasi:** Kunci skema kanonisasi dan uji vektor tetap lintas *runtime*.
+- `docs/06-merkle-batch-anchoring.md`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Digest tidak cocok antar-layanan karena locale atau serialisasi berbeda. |
+| **Mitigasi praktis** | Bekukan aturan kanonisasi dan uji dengan golden vector lintas bahasa. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

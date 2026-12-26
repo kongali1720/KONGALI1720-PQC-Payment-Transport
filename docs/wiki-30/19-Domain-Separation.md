@@ -1,21 +1,29 @@
-# 19. Domain Separation SHA-256
+# 19. Domain Separation SHA-256 — Prefix Konteks Lintas Jaringan
 
-Prefix domain terpisah (`evm-testnet`, `btc-testnet`, `fabric-audit`) agar bukti tidak lintas konteks.
+**Ringkasan:** Prefix evm-testnet, btc-testnet, fabric-audit.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Menambahkan prefix domain eksplisit (evm-testnet, btc-testnet, fabric-audit) pada konstruksi hash agar bukti dari satu konteks tidak dapat direplay atau dicampur dengan konteks lain.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    CTX["Domain Prefix"] --> CAT["Prefix || Payload"] --> SHA["SHA-256"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `docs/06-merkle-batch-anchoring.md`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Bukti dari satu jaringan dipakai ulang di konteks lain.
-- **Mitigasi:** Sertakan *domain tag* sebelum komputasi *leaf* dan *node*.
+- `docs/06-merkle-batch-anchoring.md`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Collision atau reuse proof lintas ledger/lingkungan. |
+| **Mitigasi praktis** | Wajibkan konstanta domain yang sama di Python, Go, dan pengujian kontrak. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

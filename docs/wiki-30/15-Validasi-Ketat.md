@@ -1,21 +1,29 @@
-# 15. Validasi UETR & ISO 4217
+# 15. Validasi UETR & ISO 4217 — UUIDv4, Mata Uang & Nominal
 
-Pengecekan format UUIDv4 UETR, kode mata uang ISO 4217, dan nominal lebih besar dari 0.
+**Ringkasan:** Regex UUIDv4, mata uang, nominal > 0.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Aturan gerbang sebelum hashing: UETR wajib memenuhi format UUIDv4, kode mata uang mengikuti ISO 4217, dan IntrBkSttlmAmt harus bernilai positif dengan presisi terkontrol.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    IN["Payload"] --> U["UUIDv4 UETR"] --> C["ISO 4217"] --> A["Amount > 0"] --> OK["Accept"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `scripts/44-test-pacs008-negative.py`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Duplikasi `UETR` atau nilai negatif/nol lolos ke antrean *batch*.
-- **Mitigasi:** Tolak payload di gerbang *ingest* sebelum masuk perhitungan *leaf*.
+- `scripts/44-test-pacs008-negative.py`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Nominal nol/negatif atau UETR duplikat masuk ke batch root. |
+| **Mitigasi praktis** | Jalankan validasi deterministik di lapisan ingest sebelum membangun leaf. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

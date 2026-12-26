@@ -1,21 +1,30 @@
-# 25. Foundry Test & Deploy
+# 25. Foundry Test & Deploy — forge test & Alur Uji Sepolia
 
-Pengujian unit (`forge test`) dan skrip *deployment* draf ke jaringan uji Sepolia.
+**Ringkasan:** forge test, script 50 deploy Sepolia.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Alur pengujian unit (forge test), simulasi gas/revert, dan deployment draf ke Sepolia sebelum menautkan alamat kontrak ke dokumentasi verifikasi.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    T["forge test"] --> SIM["Dry-Run / Simulate"] --> DEP["Sepolia Draft Deploy"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `foundry.toml, contracts/`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Deploy ke jaringan yang salah akibat *env* tidak terverifikasi.
-- **Mitigasi:** Cek `chainId` dan *dry-run* sebelum mengirim transaksi *testnet*.
+- `foundry.toml`
+- `contracts/`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Deploy salah jaringan atau salah parameter akibat env tidak dicek. |
+| **Mitigasi praktis** | Verifikasi chainId, saldo uji, dan artefak broadcast sebelum mencatat alamat. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

@@ -1,21 +1,29 @@
-# 24. Kontrak AnchorRegistry.sol
+# 24. Kontrak AnchorRegistry.sol — Skema Komitmen & Verifikasi
 
-Kontrak pencatat komitmen batch (`AnchorRecord`, `BatchAnchored`, `verifyAnchor`).
+**Ringkasan:** AnchorRecord, BatchAnchored, verifyAnchor.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Menjelaskan draf smart contract AnchorRegistry.sol untuk mencatat komitmen batch (AnchorRecord), memancarkan event BatchAnchored, dan menyediakan fungsi verifyAnchor di jaringan uji.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    OP["Authorized Anchor"] --> REG["AnchorRegistry.sol"] --> EV["BatchAnchored Event"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `contracts/AnchorRegistry.sol`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Penimpaan *root* yang sudah di-anchor atau *event* tidak terindeks.
-- **Mitigasi:** Terapkan *immutability* per *batchId* dan uji *event* di Foundry.
+- `contracts/AnchorRegistry.sol`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | BatchId yang sama di-anchor ulang sehingga menimpa komitmen lama. |
+| **Mitigasi praktis** | Pertahankan guard immutability per batchId dan uji revert di Foundry. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

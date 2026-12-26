@@ -1,21 +1,32 @@
-# 13. Threat Model PQC
+# 13. Threat Model PQC — HNDL, Downgrade, Stall & Replay
 
-Pemetaan ancaman HNDL, *downgrade*, *stall* koneksi, dan *replay* pada jalur pembayaran.
+**Ringkasan:** HNDL, downgrade, stall, replay.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Memetakan ancaman utama pada jalur pembayaran: HNDL (perekaman trafik), downgrade ke grup klasik, DoS/stall akibat payload PQC lebih besar, dan replay transaksi/sesi.
+
+## Diagram Alur
 
 ```mermaid
-flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+flowchart TD
+    TM["Threat Model"] --> H["HNDL -> Hybrid KEM"]
+    TM --> D["Downgrade -> Policy Pinning"]
+    TM --> S["Stall -> Timeout & Limits"]
+    TM --> R["Replay -> Nonce & Idempotency"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `docs/03-qrng-hsm-signing-threat-model.md`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Fokus hanya pada kriptografi sambil mengabaikan *timeout* dan *replay* sesi.
-- **Mitigasi:** Kombinasikan *freshness nonce*, *policy pinning*, dan *fail-closed*.
+- `docs/03-qrng-hsm-signing-threat-model.md`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Mengandalkan satu kontrol kriptografi tanpa batas waktu dan idempotensi. |
+| **Mitigasi praktis** | Pasangkan TLS hybrid dengan validasi timestamp/nonce dan rate limit. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

@@ -1,21 +1,33 @@
-# 6. Dual-Signature ML-DSA-65/ECDSA
+# 6. Dual-Signature ML-DSA-65/ECDSA — Pemisahan Identitas & Kompatibilitas
 
-Memisahkan verifikasi sertifikat dan bukti autentikasi menggunakan `ML-DSA-65` + `ECDSA P-256` di lab.
+**Ringkasan:** Pemisahan identitas KEM dan verifikasi sertifikat.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Model autentikasi ganda menggabungkan ML-DSA-65 (PQC) dan ECDSA P-256 (klasik) pada skenario uji lab untuk mengukur kompatibilitas rantai sertifikat, overhead ukuran pesan, dan perilaku verifikator saat transisi.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    C["Cert Chain"] --> M["ML-DSA-65 Verify"]
+    C --> E["ECDSA P-256 Verify"]
+    M --> R["Policy Gate"]
+    E --> R
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `scripts/10-gen-certs.sh, docs/03-qrng-hsm-signing-threat-model.md`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Ketidakcocokan rantai kepercayaan atau ukuran *payload* melampaui batas buffer klien.
-- **Mitigasi:** Uji batas ukuran *handshake* dan masa berlaku sertifikat pada *fixture* terisolasi.
+- `scripts/10-gen-certs.sh`
+- `docs/03-qrng-hsm-signing-threat-model.md`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Ukuran signature/sertifikat melampaui batas buffer parser atau timeout TLS. |
+| **Mitigasi praktis** | Uji batas MTU/fragmentasi pada fixture lab sebelum menargetkan gateway mitra. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

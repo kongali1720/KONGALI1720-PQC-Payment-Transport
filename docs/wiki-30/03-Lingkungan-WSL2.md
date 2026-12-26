@@ -1,21 +1,30 @@
-# 3. WSL2 Ubuntu 24.04
+# 3. WSL2 Ubuntu 24.04 — Filesystem ext4, Toolchain & Isolasi Workspace
 
-Menjalankan harness di filesystem ext4 WSL2 dengan Go, Python, Foundry, dan prefix terisolasi `/opt/ossl35`.
+**Ringkasan:** ext4, prefix /opt/ossl35, Go, Python, Foundry.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Seluruh kompilasi dan eksekusi harness dijalankan di filesystem ext4 WSL2 (/home/kongali1720/...) agar permission, symlink, dan performa I/O stabil. Toolchain Go, Python, dan Foundry dipasangkan dengan prefix /opt/ossl35 melalui guard eksplisit.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    W["ext4 Workspace"] --> E["scripts/env.sh Guard"] --> T["OpenSSL 3.5 + Go + Python + Foundry"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `scripts/env.sh, scripts/90-preflight-audit.sh`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Performa I/O lambat atau konflik *binding* saat menaruh repo di *mount* Windows (`/mnt/c`).
-- **Mitigasi:** Simpan *workspace* di `/home/kongali1720/...` dan pertahankan *guard* `fail-closed` di `scripts/env.sh`.
+- `scripts/env.sh`
+- `scripts/90-preflight-audit.sh`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Menaruh repo di /mnt/c sehingga build lambat atau atribut file tidak konsisten. |
+| **Mitigasi praktis** | Jaga repo di ext4 WSL2 dan verifikasi pwd serta status Git sebelum eksekusi skrip. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

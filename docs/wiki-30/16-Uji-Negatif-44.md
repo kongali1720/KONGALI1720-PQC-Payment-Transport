@@ -1,21 +1,29 @@
-# 16. Suite Uji Negatif (Script 44)
+# 16. Suite Uji Negatif (Script 44) — Penolakan Deterministik Payload Cacat
 
-Verifikasi penolakan deterministik terhadap payload cacat, hilang *field*, atau rusak *encoding*.
+**Ringkasan:** Penolakan deterministik payload cacat.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Menguraikan kasus uji negatif pada scripts/44-test-pacs008-negative.py (XML rusak, UETR invalid, mata uang salah, nominal tidak valid) untuk memastikan setiap cacat ditolak dengan kode keluar yang konsisten.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    BAD["Mutated Fixtures"] --> S44["44-test-pacs008-negative.py"] --> REJ["Non-Zero Reject Verified"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `scripts/44-test-pacs008-negative.py`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Regresi parser membuat kasus negatif tidak lagi mengembalikan kode gagal.
-- **Mitigasi:** Jadikan *script* 44 sebagai gerbang wajib di *workflow* verifikasi.
+- `scripts/44-test-pacs008-negative.py`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Perubahan regex/parser secara diam-diam meloloskan payload cacat. |
+| **Mitigasi praktis** | Sertakan eksekusi skrip 44 pada checklist audit sebelum tag rilis. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

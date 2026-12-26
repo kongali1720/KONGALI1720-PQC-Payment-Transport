@@ -1,21 +1,31 @@
-# 1. Gambaran Umum KONGALI1720
+# 1. Gambaran Umum KONGALI1720 — Transport PQC & Verifikasi v0.1-lab
 
-TLS 1.3 hybrid X25519MLKEM768, dual-signature, ISO 20022 pacs.008, paritas Merkle, dan draf AnchorRegistry.
+**Ringkasan:** TLS 1.3 hybrid X25519MLKEM768, dual-sign, pacs.008, Merkle parity, AnchorRegistry.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Repositori ini menguji pengerasan transport layer pembayaran sebelum migrasi pasca-kuantum penuh. Fokus utamanya bukan sekadar mengganti algoritma, melainkan memverifikasi apakah handshake hybrid, validasi pesan ISO 20022, dan pengikatan batch root dapat berjalan deterministik di WSL2 tanpa menyamarkan batas kesiapan produksi.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    A["WSL2 Lab v0.1-lab"] --> B["TLS 1.3 X25519MLKEM768"] --> C["ISO 20022 pacs.008"] --> D["Merkle Root Parity"] --> E["AnchorRegistry Draft"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `scripts/env.sh, scripts/20-run-matrix.sh, docs/EXECUTIVE-SUMMARY-v0.1-lab.md`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Downgrade diam-diam ke sesi klasik atau salah tafsir hasil lab sebagai sertifikasi produksi.
-- **Mitigasi:** Pisahkan artefak lab (`v0.1-lab`) dari rilis produksi dan wajibkan *fail-closed* saat *prefix* tidak tersedia.
+- `scripts/env.sh (fail-closed /opt/ossl35)`
+- `scripts/20-run-matrix.sh (fixture 01-04)`
+- `docs/EXECUTIVE-SUMMARY-v0.1-lab.md`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Klaim 'PQC-ready' di presentasi eksekutif padahal fallback klasik masih aktif. |
+| **Mitigasi praktis** | Pisahkan artefak rilis v0.1-lab dari klaim produksi; wajibkan exit code tegas pada matriks uji. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

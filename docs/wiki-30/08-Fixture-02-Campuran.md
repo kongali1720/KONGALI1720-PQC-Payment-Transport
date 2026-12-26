@@ -1,21 +1,29 @@
-# 8. Fixture 02 Campuran
+# 8. Fixture 02 Campuran — Negosiasi Grup Campuran & Fallback Terkontrol
 
-Skenario transisi dan negosiasi grup campuran dengan batas *fallback* yang dikontrol.
+**Ringkasan:** Negosiasi grup campuran & fallback terkontrol.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Fixture 02 memodelkan masa transisi antar-node yang memiliki tingkat dukungan PQC berbeda, memastikan fallback hanya terjadi pada batas kebijakan yang diizinkan di lab.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    F2["02-campuran.sh"] --> CHK["Allowed Profile Check"] --> OUT["Controlled Pass / Audit Log"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `servers/fixtures/02-campuran.sh`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** *Fallback* terbuka ke jalur yang tidak diaudit.
-- **Mitigasi:** Batasi daftar kandidat hanya pada profil yang disetujui untuk fase transisi.
+- `servers/fixtures/02-campuran.sh`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Fallback terbuka ke cipher/grup usang di luar daftar transisi. |
+| **Mitigasi praktis** | Gunakan allowlist eksplisit dan catat profil aktual yang dinegosiasikan. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

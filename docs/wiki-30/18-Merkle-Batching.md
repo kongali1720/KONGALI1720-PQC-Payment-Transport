@@ -1,21 +1,33 @@
-# 18. Merkle Batching
+# 18. Merkle Batching — Struktur Pohon & Inclusion Proof
 
-Pengelompokan transaksi menjadi *batch root* dan pembuatan *inclusion proof*.
+**Ringkasan:** Pohon Merkle & inclusion proof.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Menggabungkan digest transaksi menjadi satu Merkle root per batch sehingga verifikator dapat membuktikan keanggotaan transaksi (inclusion proof) tanpa membuka seluruh isi batch.
+
+## Diagram Alur
 
 ```mermaid
-flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+flowchart TD
+    L1["Leaf 1"] --> N1["Hash(L1||L2)"]
+    L2["Leaf 2"] --> N1
+    L3["Leaf 3"] --> N2["Hash(L3||L3)"]
+    N1 --> R["Merkle Root"]
+    N2 --> R
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `docs/06-merkle-batch-anchoring.md`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Ambiguitas jumlah *leaf* ganjil saat duplikasi node terakhir.
-- **Mitigasi:** Dokumentasikan aturan *padding*/duplikasi secara eksplisit di spesifikasi.
+- `docs/06-merkle-batch-anchoring.md`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Jumlah leaf ganjil memicu aturan duplikasi berbeda antar-implementasi. |
+| **Mitigasi praktis** | Dokumentasikan dan uji kasus 0, 1, 2, 3, dan N leaf secara eksplisit. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

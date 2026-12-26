@@ -1,21 +1,30 @@
-# 21. Go cmd/merkle-anchor
+# 21. Go cmd/merkle-anchor — CLI Verifikasi Batch Berbasis crypto/sha256
 
-CLI Go (`crypto/sha256`) untuk menghitung dan memverifikasi *batch root* secara konsisten.
+**Ringkasan:** CLI Go crypto/sha256.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Utilitas CLI Go yang menghitung root batch dan memverifikasi artefak menggunakan paket standar crypto/sha256 agar mudah diintegrasikan ke pipeline otomasi.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    IN["Batch JSON/Leaves"] --> CLI["cmd/merkle-anchor"] --> OUT["Root Hex + Exit Code"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `cmd/, go.mod`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Perbedaan *input* byte antara CLI Go dan *fixture* uji.
-- **Mitigasi:** Sediakan *golden test vector* yang sama untuk Python dan Go.
+- `cmd/`
+- `go.mod`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Error handling CLI tidak mengembalikan non-zero saat verifikasi gagal. |
+| **Mitigasi praktis** | Pastikan kegagalan proof/IO mengembalikan error eksplisit dan exit code != 0. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

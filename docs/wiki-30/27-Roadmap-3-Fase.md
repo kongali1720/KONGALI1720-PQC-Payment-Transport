@@ -1,21 +1,29 @@
-# 27. Roadmap 3 Fase
+# 27. Roadmap 3 Fase — Sandbox WSL2, Sepolia & Audit HSM
 
-Tahapan terukur: Sandbox WSL2 (`v0.1-lab`), *testnet* Sepolia (`v0.2`), lalu audit HSM & kepatuhan.
+**Ringkasan:** Sandbox WSL2, Sepolia, Audit HSM.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Rencana bertahap: Fase 1 mengunci harness & fail-closed di WSL2 (v0.1-lab), Fase 2 menguji anchoring & paritas di testnet Sepolia (v0.2), Fase 3 menjalani audit HSM, threat model, dan kepatuhan mitra.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    P1["Fase 1: WSL2 v0.1-lab"] --> P2["Fase 2: Sepolia v0.2"] --> P3["Fase 3: HSM & Audit"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `docs/ROADMAP-v0.2-TESTNET-AUDIT.md`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Melompati fase audit langsung ke integrasi mitra.
-- **Mitigasi:** Tetapkan *exit criteria* objektif untuk tiap transisi fase.
+- `docs/ROADMAP-v0.2-TESTNET-AUDIT.md`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Melompati validasi deterministik langsung ke integrasi produksi. |
+| **Mitigasi praktis** | Gunakan exit criteria terukur untuk naik dari satu fase ke fase berikutnya. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

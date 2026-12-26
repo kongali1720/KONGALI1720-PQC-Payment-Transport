@@ -1,21 +1,30 @@
-# 4. Build OpenSSL 3.5 & liboqs
+# 4. Build OpenSSL 3.5 & liboqs — Prefix Terpisah /opt/ossl35
 
-Kompilasi OpenSSL 3.5 dan `liboqs` ke `/opt/ossl35` tanpa menimpa paket OpenSSL bawaan OS.
+**Ringkasan:** Prefix terpisah /opt/ossl35 tanpa menimpa sistem.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+OpenSSL 3.5 dan liboqs dikompilasi ke prefix /opt/ossl35 agar eksperimen provider PQC tidak merusak paket OpenSSL bawaan Ubuntu. PATH, LD_LIBRARY_PATH, dan OPENSSL_MODULES hanya aktif di sesi harness yang sudah lolos validasi.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    S["liboqs + OpenSSL 3.5 Src"] --> B["Build Prefix /opt/ossl35"] --> G["Fail-Closed Check"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `scripts/00-build-ossl35.sh, scripts/env.sh`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Bentrok `LD_LIBRARY_PATH` atau modul provider tidak termuat.
-- **Mitigasi:** Set `OPENSSL_MODULES` eksplisit dan hentikan eksekusi bila `/opt/ossl35/bin/openssl` tidak *executable*.
+- `scripts/00-build-ossl35.sh`
+- `scripts/env.sh`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Prefix /opt/ossl35 hilang atau korup tetapi skrip tetap memakai openssl bawaan OS. |
+| **Mitigasi praktis** | Pertahankan fail-closed guard di scripts/env.sh agar langsung return/exit 1 bila binary tidak ada. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.

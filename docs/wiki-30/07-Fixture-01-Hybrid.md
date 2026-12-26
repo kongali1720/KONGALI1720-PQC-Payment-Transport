@@ -1,21 +1,30 @@
-# 7. Fixture 01 Hybrid-Only
+# 7. Fixture 01 Hybrid-Only — Baseline Wajib transport=hybrid
 
-Baseline wajib TLS 1.3 hybrid (`transport=hybrid`) untuk memastikan jalur PQC lulus konsisten.
+**Ringkasan:** Baseline TLS 1.3 hybrid, transport=hybrid.
 
-## Alur Ringkas
+## Penjelasan Teknis
+
+Fixture 01 adalah gerbang kelulusan utama: memaksa negosiasi X25519MLKEM768 dan memverifikasi bahwa jalur hybrid dapat menyelesaikan handshake secara berulang dengan exit code 0.
+
+## Diagram Alur
 
 ```mermaid
 flowchart LR
-    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
-    B --> C["Artefak / Bukti v0.1-lab"]
+    R["run-matrix.sh"] --> F1["01-hybrid-only.sh"] --> P["EXIT 0 (PASS)"]
 ```
 
-## Rujukan Repositori
-- Berkas terkait: `servers/fixtures/01-hybrid-only.sh`
+## Rujukan Repositori & Artefak
 
-## Failure Mode Umum & Mitigasi
-- **Risiko:** Modul provider PQC hilang sehingga *script* mengembalikan *exit code* ambigu.
-- **Mitigasi:** Wajibkan `scripts/env.sh` lolos sebelum menjalankan *fixture*.
+- `servers/fixtures/01-hybrid-only.sh`
+- `scripts/20-run-matrix.sh`
+
+## Failure Mode & Mitigasi
+
+| Aspek | Detail |
+| :--- | :--- |
+| **Risiko utama** | Provider OQS tidak termuat sehingga uji gagal tanpa pesan diagnostik jelas. |
+| **Mitigasi praktis** | Cetak env aktif (OPENSSL_MODULES, versi) di log uji sebelum memanggil s_client/server. |
 
 ## Batas Cakupan
-Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
+
+Dokumen ini merujuk pada snapshot laboratorium `v0.1-lab` untuk verifikasi teknis dan bukan klaim sertifikasi produksi.
