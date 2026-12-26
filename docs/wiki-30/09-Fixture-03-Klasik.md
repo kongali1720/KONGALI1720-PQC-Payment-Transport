@@ -1,6 +1,21 @@
-# Fixture 03 Klasik-Only
+# 9. Fixture 03 Klasik-Only
 
-**Description:** Deteksi klasik, harvest-risk=yes
+Acuan pembanding *latency* dan ukuran *handshake* klasik (`harvest-risk=yes`).
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [08-Fixture-02-Campuran](08-Fixture-02-Campuran) | [Home](Home) | [10-Fixture-04-Negatif](10-Fixture-04-Negatif)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `servers/fixtures/03-klasik-only.sh`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Hasil klasik keliru ditandai sebagai aman terhadap ancaman kuantum.
+- **Mitigasi:** Beri label eksplisit `harvest-risk=yes` pada laporan komparasi.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

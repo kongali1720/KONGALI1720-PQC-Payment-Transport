@@ -1,6 +1,21 @@
-# Canonical Digest
+# 17. Canonical Digest
 
-**Description:** Serialisasi deterministik SHA-256
+Serialisasi deterministik SHA-256 agar *whitespace* atau urutan atribut tidak mengubah *hash*.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [16-Uji-Negatif-44](16-Uji-Negatif-44) | [Home](Home) | [18-Merkle-Batching](18-Merkle-Batching)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `docs/06-merkle-batch-anchoring.md`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** *Digest* berbeda antar-bahasa akibat perbedaan *formatting*.
+- **Mitigasi:** Kunci skema kanonisasi dan uji vektor tetap lintas *runtime*.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

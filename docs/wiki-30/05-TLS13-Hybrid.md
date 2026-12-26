@@ -1,6 +1,21 @@
-# TLS 1.3 X25519MLKEM768
+# 5. TLS 1.3 X25519MLKEM768
 
-**Description:** Mitigasi HNDL dengan X25519 + ML-KEM-768
+Menggabungkan pertukaran kunci klasik (`X25519`) dengan KEM pasca-kuantum (`ML-KEM-768`) untuk mitigasi HNDL.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [04-Build-OpenSSL35](04-Build-OpenSSL35) | [Home](Home) | [06-Dual-Signature](06-Dual-Signature)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `servers/fixtures/01-hybrid-only.sh, clients/python/client.py`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Negosiasi jatuh ke grup klasik tanpa tercatat di telemetri.
+- **Mitigasi:** Kunci grup yang diizinkan per profil dan verifikasi cipher/group hasil *handshake*.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

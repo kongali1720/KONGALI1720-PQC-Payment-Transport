@@ -1,6 +1,21 @@
-# Kontrak AnchorRegistry.sol
+# 24. Kontrak AnchorRegistry.sol
 
-**Description:** AnchorRecord, BatchAnchored, verifyAnchor
+Kontrak pencatat komitmen batch (`AnchorRecord`, `BatchAnchored`, `verifyAnchor`).
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [23-Fabric-Audit](23-Fabric-Audit) | [Home](Home) | [25-Foundry-Sepolia](25-Foundry-Sepolia)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `contracts/AnchorRegistry.sol`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Penimpaan *root* yang sudah di-anchor atau *event* tidak terindeks.
+- **Mitigasi:** Terapkan *immutability* per *batchId* dan uji *event* di Foundry.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

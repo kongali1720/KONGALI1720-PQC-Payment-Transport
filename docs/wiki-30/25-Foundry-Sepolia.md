@@ -1,6 +1,21 @@
-# Foundry Test & Deploy
+# 25. Foundry Test & Deploy
 
-**Description:** forge test, script 50 deploy Sepolia
+Pengujian unit (`forge test`) dan skrip *deployment* draf ke jaringan uji Sepolia.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [24-AnchorRegistry](24-AnchorRegistry) | [Home](Home) | [26-Secret-Hygiene](26-Secret-Hygiene)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `foundry.toml, contracts/`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Deploy ke jaringan yang salah akibat *env* tidak terverifikasi.
+- **Mitigasi:** Cek `chainId` dan *dry-run* sebelum mengirim transaksi *testnet*.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

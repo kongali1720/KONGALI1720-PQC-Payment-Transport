@@ -1,6 +1,21 @@
-# Kebersihan RPC & Key
+# 26. Kebersihan RPC & Key
 
-**Description:** Isolasi SEPOLIA_RPC_URL & PRIVATE_KEY
+Isolasi `SEPOLIA_RPC_URL` dan `PRIVATE_KEY` agar tidak pernah masuk riwayat Git.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [25-Foundry-Sepolia](25-Foundry-Sepolia) | [Home](Home) | [27-Pitch-Mitra](27-Pitch-Mitra)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `SECURITY.md, .gitignore`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Kebocoran kredensial di *commit*, *issue*, atau *log* CI.
+- **Mitigasi:** Gunakan *secret masking*, rotasi kunci, dan *scan* sebelum *push*.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

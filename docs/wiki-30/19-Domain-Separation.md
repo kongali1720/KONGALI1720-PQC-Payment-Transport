@@ -1,6 +1,21 @@
-# Domain Separation SHA-256
+# 19. Domain Separation SHA-256
 
-**Description:** Prefix evm-testnet, btc-testnet, fabric-audit
+Prefix domain terpisah (`evm-testnet`, `btc-testnet`, `fabric-audit`) agar bukti tidak lintas konteks.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [18-Merkle-Batching](18-Merkle-Batching) | [Home](Home) | [20-Python-Merkle-41](20-Python-Merkle-41)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `docs/06-merkle-batch-anchoring.md`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Bukti dari satu jaringan dipakai ulang di konteks lain.
+- **Mitigasi:** Sertakan *domain tag* sebelum komputasi *leaf* dan *node*.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

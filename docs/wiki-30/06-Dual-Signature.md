@@ -1,6 +1,21 @@
-# Dual-Signature ML-DSA-65/ECDSA
+# 6. Dual-Signature ML-DSA-65/ECDSA
 
-**Description:** Pemisahan identitas KEM dan verifikasi sertifikat
+Memisahkan verifikasi sertifikat dan bukti autentikasi menggunakan `ML-DSA-65` + `ECDSA P-256` di lab.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [05-TLS13-Hybrid](05-TLS13-Hybrid) | [Home](Home) | [07-Fixture-01-Hybrid](07-Fixture-01-Hybrid)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `scripts/10-gen-certs.sh, docs/03-qrng-hsm-signing-threat-model.md`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Ketidakcocokan rantai kepercayaan atau ukuran *payload* melampaui batas buffer klien.
+- **Mitigasi:** Uji batas ukuran *handshake* dan masa berlaku sertifikat pada *fixture* terisolasi.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

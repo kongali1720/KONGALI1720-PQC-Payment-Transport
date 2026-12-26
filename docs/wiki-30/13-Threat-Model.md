@@ -1,6 +1,21 @@
-# Threat Model PQC
+# 13. Threat Model PQC
 
-**Description:** HNDL, downgrade, stall, replay
+Pemetaan ancaman HNDL, *downgrade*, *stall* koneksi, dan *replay* pada jalur pembayaran.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [12-HSM-Signing](12-HSM-Signing) | [Home](Home) | [14-ISO20022-Pacs008](14-ISO20022-Pacs008)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `docs/03-qrng-hsm-signing-threat-model.md`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Fokus hanya pada kriptografi sambil mengabaikan *timeout* dan *replay* sesi.
+- **Mitigasi:** Kombinasikan *freshness nonce*, *policy pinning*, dan *fail-closed*.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

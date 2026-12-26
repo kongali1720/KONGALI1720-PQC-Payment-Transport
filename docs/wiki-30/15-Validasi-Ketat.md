@@ -1,6 +1,21 @@
-# Validasi UETR & ISO 4217
+# 15. Validasi UETR & ISO 4217
 
-**Description:** Regex UUIDv4, mata uang, nominal > 0
+Pengecekan format UUIDv4 UETR, kode mata uang ISO 4217, dan nominal lebih besar dari 0.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [14-ISO20022-Pacs008](14-ISO20022-Pacs008) | [Home](Home) | [16-Uji-Negatif-44](16-Uji-Negatif-44)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `scripts/44-test-pacs008-negative.py`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Duplikasi `UETR` atau nilai negatif/nol lolos ke antrean *batch*.
+- **Mitigasi:** Tolak payload di gerbang *ingest* sebelum masuk perhitungan *leaf*.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

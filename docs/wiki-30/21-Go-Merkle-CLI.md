@@ -1,6 +1,21 @@
-# Go cmd/merkle-anchor
+# 21. Go cmd/merkle-anchor
 
-**Description:** CLI Go crypto/sha256
+CLI Go (`crypto/sha256`) untuk menghitung dan memverifikasi *batch root* secara konsisten.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [20-Python-Merkle-41](20-Python-Merkle-41) | [Home](Home) | [22-Paritas-43](22-Paritas-43)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `cmd/, go.mod`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Perbedaan *input* byte antara CLI Go dan *fixture* uji.
+- **Mitigasi:** Sediakan *golden test vector* yang sama untuk Python dan Go.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

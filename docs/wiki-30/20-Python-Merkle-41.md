@@ -1,6 +1,21 @@
-# Python Merkle Verifier
+# 20. Python Merkle Verifier
 
-**Description:** Self-test inclusion proof
+Implementasi referensi pembangunan pohon Merkle dan *self-test inclusion proof* di Python.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [19-Domain-Separation](19-Domain-Separation) | [Home](Home) | [21-Go-Merkle-CLI](21-Go-Merkle-CLI)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `docs/06-merkle-batch-anchoring.md`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Inkonsistensi endianness atau tipe *hex* (`0x` vs lowercase).
+- **Mitigasi:** Normalisasi ke *lowercase hex* tanpa prefix saat komparasi internal.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

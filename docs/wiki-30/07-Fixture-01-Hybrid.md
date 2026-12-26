@@ -1,6 +1,21 @@
-# Fixture 01 Hybrid-Only
+# 7. Fixture 01 Hybrid-Only
 
-**Description:** Baseline TLS 1.3 hybrid, transport=hybrid
+Baseline wajib TLS 1.3 hybrid (`transport=hybrid`) untuk memastikan jalur PQC lulus konsisten.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [06-Dual-Signature](06-Dual-Signature) | [Home](Home) | [08-Fixture-02-Campuran](08-Fixture-02-Campuran)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `servers/fixtures/01-hybrid-only.sh`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Modul provider PQC hilang sehingga *script* mengembalikan *exit code* ambigu.
+- **Mitigasi:** Wajibkan `scripts/env.sh` lolos sebelum menjalankan *fixture*.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

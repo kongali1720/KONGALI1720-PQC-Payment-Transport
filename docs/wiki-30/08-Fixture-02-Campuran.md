@@ -1,6 +1,21 @@
-# Fixture 02 Campuran
+# 8. Fixture 02 Campuran
 
-**Description:** Negosiasi grup campuran & fallback terkontrol
+Skenario transisi dan negosiasi grup campuran dengan batas *fallback* yang dikontrol.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [07-Fixture-01-Hybrid](07-Fixture-01-Hybrid) | [Home](Home) | [09-Fixture-03-Klasik](09-Fixture-03-Klasik)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `servers/fixtures/02-campuran.sh`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** *Fallback* terbuka ke jalur yang tidak diaudit.
+- **Mitigasi:** Batasi daftar kandidat hanya pada profil yang disetujui untuk fase transisi.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

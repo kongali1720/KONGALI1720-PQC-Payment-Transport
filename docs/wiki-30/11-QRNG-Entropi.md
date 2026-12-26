@@ -1,6 +1,21 @@
-# Desain Entropi QRNG
+# 11. Desain Entropi QRNG
 
-**Description:** RCT/APT health check & DRBG seed
+Pemeriksaan kesehatan entropi (RCT/APT) dan *seeding* DRBG pada simulasi laboratorium.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [10-Fixture-04-Negatif](10-Fixture-04-Negatif) | [Home](Home) | [12-HSM-Signing](12-HSM-Signing)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `docs/03-qrng-hsm-signing-threat-model.md`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Sumber acak lemah atau gagal *health check* tetap dipakai.
+- **Mitigasi:** Gagalkan inisialisasi kunci bila *health check* entropi tidak memenuhi ambang.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

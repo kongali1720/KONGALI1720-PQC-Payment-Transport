@@ -1,6 +1,21 @@
-# Paritas Go vs Python
+# 22. Paritas Go vs Python
 
-**Description:** Cek kesamaan merkle_root_hex
+Memastikan `merkle_root_hex` identik antara implementasi Python dan Go.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [21-Go-Merkle-CLI](21-Go-Merkle-CLI) | [Home](Home) | [23-Fabric-Audit](23-Fabric-Audit)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `docs/06-merkle-batch-anchoring.md, test/`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Drift algoritma diam-diam setelah refaktor salah satu sisi.
+- **Mitigasi:** Wajibkan uji paritas lulus setiap kali logika *hashing* diubah.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.

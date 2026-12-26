@@ -1,6 +1,21 @@
-# Audit Hyperledger Fabric
+# 23. Audit Hyperledger Fabric
 
-**Description:** Ledger izin agregator bukti internal
+Pencatatan jejak audit *permissioned* untuk agregator bukti internal di luar *settlement* utama.
 
-- Repo: https://github.com/kongali1720/KONGALI1720-PQC-Payment-Transport
-- Navigasi: [22-Paritas-43](22-Paritas-43) | [Home](Home) | [24-AnchorRegistry](24-AnchorRegistry)
+## Alur Ringkas
+
+```mermaid
+flowchart LR
+    A["Input Lab (WSL2)"] --> B["Validasi & Guard"]
+    B --> C["Artefak / Bukti v0.1-lab"]
+```
+
+## Rujukan Repositori
+- Berkas terkait: `docs/05-blockchain-anchoring-fabric-eth-btc.md`
+
+## Failure Mode Umum & Mitigasi
+- **Risiko:** Mencampur data sensitif transaksi ke *ledger* audit.
+- **Mitigasi:** Simpan hanya *root hash*, metadata non-sensitif, dan *timestamp*.
+
+## Batas Cakupan
+Dokumentasi ini merujuk pada snapshot `v0.1-lab` untuk keperluan verifikasi teknis dan bukan klaim sertifikasi produksi.
